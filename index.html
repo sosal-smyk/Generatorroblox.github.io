@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГЕНЕРАТОР ROBLOX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            color: #0ff;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: #111;
+            border: 3px solid #f90;
+            border-radius: 30px;
+            padding: 25px 15px;
+            box-shadow: 0 0 50px #f90;
+        }
+        h1 {
+            text-align: center;
+            color: #f90;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+        .nick-box {
+            background: #222;
+            border: 3px solid #0ff;
+            border-radius: 50px;
+            padding: 40px 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 35px;
+            font-weight: bold;
+            color: #0ff;
+            word-break: break-word;
+            line-height: 1.2;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            box-shadow: inset 0 0 30px rgba(0,255,255,0.3);
+        }
+        .btn {
+            width: 100%;
+            padding: 22px;
+            font-size: 30px;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            background: #f90;
+            color: #000;
+            border: none;
+            border-radius: 60px;
+            margin: 10px 0;
+            cursor: pointer;
+            text-transform: uppercase;
+            border: 2px solid #0ff;
+            box-shadow: 0 0 30px #f90;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            background: #ffaa33;
+        }
+        .btn-copy {
+            background: #0ff;
+            color: #000;
+            font-size: 35px;
+            padding: 25px;
+            box-shadow: 0 0 30px #0ff;
+        }
+        .year-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        .year-btn {
+            background: #333;
+            color: #fff;
+            border: 2px solid #f90;
+            border-radius: 30px;
+            padding: 15px 5px;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+        .year-btn.active {
+            background: #f90;
+            color: #000;
+            border-color: #0ff;
+        }
+        .history {
+            margin-top: 25px;
+        }
+        .history-title {
+            color: #f90;
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .history-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .history-item {
+            background: #222;
+            border: 2px solid #0ff;
+            border-radius: 40px;
+            padding: 12px 18px;
+            font-size: 18px;
+            color: #0ff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ROBLOX NICK<br>GENERATOR</h1>
+        
+        <div class="year-selector" id="yearGrid"></div>
+        
+        <div class="nick-box" id="nickDisplay">FLICKDRAGON<br>STAR2009</div>
+        
+        <button class="btn" id="generateBtn">🎲 ГЕНЕРИТЬ</button>
+        <button class="btn btn-copy" id="copyBtn">📋 КОПИРОВАТЬ</button>
+        
+        <div class="history">
+            <div class="history-title">ИСТОРИЯ</div>
+            <div class="history-items" id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        // СЛОВА - КАК В СТАРОМ ROBLOX
+        const first = [
+            "FLICK", "DARK", "LIGHT", "FIRE", "ICE", "BLUE", "RED", "GOLD", "SILVER",
+            "BLAZING", "FROZEN", "BURNING", "FLYING", "JUMPING", "HIDDEN", "MYSTIC",
+            "SUPER", "ULTRA", "MEGA", "HYPER", "COOL", "EPIC", "LEGEND", "RAPID"
+        ];
+        
+        const second = [
+            "DRAGON", "TIGER", "WOLF", "FOX", "BEAR", "LION", "EAGLE", "HAWK",
+            "SHARK", "WHALE", "PANDA", "MONKEY", "ZEBRA", "GIRAFFE", "DEER",
+            "RABBIT", "PHOENIX", "SNAKE", "CROCODILE", "TURTLE", "PANTHER"
+        ];
+        
+        const third = [
+            "STAR", "MOON", "SUN", "CLOUD", "STORM", "WIND", "FIRE", "WATER",
+            "THUNDER", "LIGHTNING", "SHADOW", "NIGHT", "DAY", "WORLD", "LAND",
+            "KING", "QUEEN", "PRINCE", "WARRIOR", "KNIGHT", "NINJA", "SAMURAI",
+            "HUNTER", "SLAYER", "MASTER", "LORD", "BOSS", "CHAMPION", "HERO"
+        ];
+        
+        const years = ["2007","2008","2009","2010","2011","2012","2013","2014","2015","2016"];
+
+        let currentYear = "2009";
+        let history = JSON.parse(localStorage.getItem('nickHistory') || '[]');
+
+        function generateNick() {
+            const word1 = first[Math.floor(Math.random() * first.length)];
+            const word2 = second[Math.floor(Math.random() * second.length)];
+            const word3 = third[Math.floor(Math.random() * third.length)];
+            const year = currentYear;
+            
+            return word1 + word2 + word3 + year;
+        }
+
+        function updateDisplay() {
+            const nick = generateNick();
+            document.getElementById('nickDisplay').innerHTML = nick;
+            
+            history.unshift(nick);
+            if (history.length > 8) history.pop();
+            localStorage.setItem('nickHistory', JSON.stringify(history));
+            
+            updateHistory();
+        }
+
+        function updateHistory() {
+            const html = history.map(item => 
+                `<span class="history-item" onclick="useNick('${item}')">${item}</span>`
+            ).join('');
+            document.getElementById('historyList').innerHTML = html;
+        }
+
+        window.useNick = function(nick) {
+            document.getElementById('nickDisplay').innerHTML = nick;
+        };
+
+        function copyNick() {
+            const nick = document.getElementById('nickDisplay').innerHTML;
+            navigator.clipboard.writeText(nick).then(() => {
+                alert('СКОПИРОВАНО!\n' + nick);
+            });
+        }
+
+        function initYearButtons() {
+            const grid = document.getElementById('yearGrid');
+            years.forEach(year => {
+                const btn = document.createElement('div');
+                btn.className = 'year-btn' + (year === '2009' ? ' active' : '');
+                btn.textContent = year;
+                btn.onclick = () => {
+                    document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentYear = year;
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        window.onload = function() {
+            initYearButtons();
+            document.getElementById('generateBtn').onclick = updateDisplay;
+            document.getElementById('copyBtn').onclick = copyNick;
+            updateHistory();
+            updateDisplay();
+        };
+    </script>
+</body>
+</html>
